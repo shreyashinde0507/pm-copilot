@@ -1,0 +1,18 @@
+# Secrets and local settings
+.env
+.claude/
+
+# Data and generated index
+lennys-podcast-transcripts/
+chroma_db/
+inspect_logs/
+logs/
+
+# Generated files
+__pycache__/
+*.log
+*_files/
+reports/*.html
+.venv/
+.Rhistory
+.DS_Store
