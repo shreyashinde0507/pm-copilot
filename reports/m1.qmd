@@ -1,0 +1,128 @@
+---
+title: "milestone 1"
+subtitle: "Project Focus"
+date: today
+author:
+  - Group - Beta
+  - Member 1 - Hitanshi Dhaktode
+  - Member 2 - Shreya Mansingh Shinde
+
+format:
+  html:
+    toc: true
+    embed-resources: true
+    number-sections: true
+mainfont: TeX Gyre Schola
+monofont: JetBrainsMono Nerd Font
+mathfont: TeX Gyre Schola Math
+---
+
+# Name of the project
+***A “PM copilot” that answers product, growth, and career questions using Lenny’s Podcast transcripts with traceable citations back to the exact episode and quote.***
+
+# Background
+
+## Domain
+**Product management knowledge + career learning (podcast transcripts → searchable, cited Q&A).**
+
+Our domain is practical PM guidance including strategy, discovery, product growth, experimentation, leadership, hiring, pricing, and day-to-day execution decisions pulled from a large corpus of expert interviews.
+
+
+## Why this domain?
+Product managers constantly learn from podcasts and long-form interviews, but the knowledge is hard to reuse:
+
+* **Information overload:** each episode is 60–120 minutes, and the best insights are scattered.
+
+* **Search is painful:** traditional keyword search misses “how they said it” and the context.
+
+* **Advice needs grounding:** PM decisions are nuanced; we want answers backed by verbatim evidence from the transcripts (not generic LLM advice).
+
+* **High-quality dataset exists:** Lenny has publicly shared a large archive of transcripts, which is ideal for building a retrieval-based chatbot.
+
+
+# Solution
+
+## Target Users
+
+* **Aspiring PMs** (students, career-switchers) who want tactical guidance and frameworks.
+
+* **Early- to mid-level PMs** who need quick, credible answers during day-to-day work.
+
+* **PM leaders / product ops** who want to reference proven approaches (e.g., onboarding, metrics, pricing, org design).
+
+* **Busy learners** who want to “query the corpus” instead of rewatching or rereading.
+
+## Problem(s) to be solved
+1. **Fast recall of specific advice:** Users want answers like “How do I run better customer interviews?” without scrubbing 90 minutes of audio.
+
+2. **Trust + traceability:** Users want answers that include where it came from (episode name/date, speaker, and quote).
+
+3. **Context-aware synthesis:** Users want the chatbot to combine multiple relevant excerpts into a coherent response (and point out trade-offs).
+
+4. **Practical PM output formats:** Users often want templates (checklists, interview scripts, experiment plans) derived from transcript-backed guidance.
+
+## Example prompts
+* “I’m building onboarding for a B2B SaaS. What are the best onboarding metrics and what should I instrument first?”
+
+* “How do strong PMs structure customer interviews? Give me a 10-question script and explain why each question matters.”
+
+* “What’s the best way to think about product-market fit signals? Pull examples from multiple guests.”
+
+* “I’m stuck choosing between two roadmap bets. How do experienced PMs make trade-offs between impact, effort, and risk?”
+
+* “Summarize what Lenny’s guests say about hiring product designers early vs. later.”
+
+* “Give me 3 contradicting takes on ‘move fast vs. do it right’ and when each applies.”
+
+* “Create a weekly learning plan for a new PM using themes from the transcripts.”
+
+
+# Model(s)
+
+We will build a **RAG (Retrieval-Augmented Generation)** chatbot so that all answers are grounded strictly in the transcript corpus rather than the model’s pre-trained memory.
+
+**Planned stack (hybrid architecture for quality + cost efficiency):**
+
+  * **Embedding model (local):** We will use a locally hosted embedding model (e.g., SentenceTransformers or BGE-family) to generate vector representations of transcript chunks. This keeps indexing free and reproducible.
+
+  * **Vector store (local):** A local vector database (e.g., FAISS or Chroma) will store embeddings and enable semantic retrieval of relevant transcript excerpts.
+
+  * **LLM generation (cloud):** A high-quality cloud-based chat model (e.g., GPT-class or Claude-class model) will synthesize retrieved excerpts into structured, well-formatted answers with citations.
+
+This hybrid setup balances cost control (local embeddings and retrieval) with higher-quality answer generation (cloud LLM). The architecture can be adjusted later depending on performance, scalability, or budget considerations.
+
+**Key behavior requirements:**
+
+* The bot must answer using retrieved transcript chunks.
+
+* The bot must include citations (episode + excerpt) for each major claim.
+
+* If the corpus doesn’t contain an answer, the bot should say so and suggest what to search for.
+
+
+# Potential datasets
+**Primary dataset (core knowledge base)**
+
+* Lenny’s Podcast transcript archive (the dataset we were provided via Dropbox link, plus the public community mirror).
+
+  * We will parse transcripts, split into chunks (e.g., 300–800 tokens), and store:
+
+    * episode title
+    * guest(s)
+    * date 
+    * transcript text
+    * chunk id and timestamps (if available)
+    * source link
+
+# References
+ 
+* [Lenny’s Podcast (Product | Career | Growth)](https://www.lennysnewsletter.com/podcast)
+
+* [Lenny sharing the transcript archive publicly in a post](https://www.linkedin.com/posts/lennyrachitsky_here-are-the-full-transcripts-from-all-320-activity-7417011928159629313-am-q)
+
+* [Community-maintained transcript repository (mirror/index)](https://github.com/ChatPRD/lennys-podcast-transcripts)
+
+* [(Provided dataset link) Dropbox transcript folder:](https://www.dropbox.com/scl/fo/yxi4s2w998p1gvtpu4193/AMdNPR8AOw0lMklwtnC0TrQ?rlkey=j06x0nipoti519e0xgm23zsn9&e=1&dl=0)
+
+
+

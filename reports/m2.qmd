@@ -1,0 +1,80 @@
+---
+title: "milestone 2"
+subtitle: "dataset"
+date: today
+author:
+  - Group - Beta
+  - Member 1 - Hitanshi Dhaktode
+  - Member 2 - Shreya Mansingh Shinde
+format:
+  html:
+    toc: true
+    embed-resources: true
+mainfont: TeX Gyre Schola
+monofont: JetBrainsMono Nerd Font
+mathfont: TeX Gyre Schola Math
+---
+
+# Intro
+
+This documents our choice of dataset for our project.
+
+# Data card information
+
+**Dataset name:** Lenny’s Podcast Transcripts Dataset
+
+- **URL:**  
+  https://www.dropbox.com/scl/fo/yxi4s2w998p1gvtpu4193/AMdNPR8AOw0lMklwtnC0TrQ?rlkey=j06x0nipoti519e0xgm23zsn9&e=1&st=ahz0fj11&dl=0
+
+- **Source (original source):**  
+  The transcripts are from *Lenny’s Podcast*, hosted by Lenny Rachitsky. The podcast features interviews with product leaders, founders, and growth experts discussing topics such as product management, startup strategy, growth, and career development.
+
+- **Repository:**  
+  The dataset is shared publicly through **Dropbox** by Lenny Rachitsky. A community-maintained repository was also created on **GitHub by Claire Vo** to organize and index the transcripts.
+
+- **Task we intend to use it for:**  
+  We intend to use this dataset for **natural language processing (NLP)** tasks, including:
+
+  - Topic extraction from product management discussions  
+  - Summarization of podcast conversations  
+  - Identifying common themes in product leadership and startup growth advice  
+
+- **Size:**  
+  The dataset contains transcripts from **approximately 302 podcast episodes**.
+
+- **Structure:**  
+  The dataset consists of **individual transcript files**, typically organized by episode. Each file contains:
+
+  - Episode title  
+  - Speaker dialogue  
+  - Conversation transcript text  
+
+  There is **no predefined train/test split** in the dataset. If required for modeling tasks, we will create our own dataset splits during preprocessing.
+
+- **Other information:**
+
+  - The dataset consists of **text-based conversational data**.  
+  - Episodes typically feature **multiple speakers**, including the host and one guest.  
+  - Topics focus on **product management, startups, growth strategies, leadership, and technology careers**.  
+  - The dataset is **updated periodically** as new podcast episodes are released.
+
+# Data dictionary
+
+B# Data dictionary
+
+Below is a data dictionary describing the structure of the transcript files.
+
+| Field | Description | Type | Units | Example |
+|------|-------------|------|-------|--------|
+| guest | Name of the podcast guest appearing in the episode | String | N/A | Barbra Gago |
+| title | Title of the podcast episode | String | N/A | Category creation and brand building |
+| youtube_url | URL link to the YouTube video of the episode | String | URL | https://www.youtube.com/watch?v=gCEaUfZUuI0 |
+| video_id | Unique identifier for the YouTube video | String | N/A | gCEaUfZUuI0 |
+| publish_date | Date when the podcast episode was published | Date | YYYY-MM-DD | 2022-10-27 |
+| description | Short description or summary of the podcast episode | Text | N/A | Barbra Gago is the founder and CEO of Pando... |
+| duration_seconds | Length of the podcast episode in seconds | Float | seconds | 3348.0 |
+| duration | Human-readable episode length | String | minutes:seconds | 55:48 |
+| view_count | Number of views of the YouTube video | Integer | views | 3496 |
+| channel | Name of the YouTube channel hosting the podcast | String | N/A | Lenny's Podcast |
+| keywords | List of keywords related to the episode topics | List[String] | N/A | growth, retention, onboarding |
+| transcript | Full spoken conversation transcript of the podcast episode | Text | N/A | “When you're building a category, you need to make sure…” |

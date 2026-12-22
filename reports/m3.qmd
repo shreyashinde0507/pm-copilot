@@ -1,0 +1,612 @@
+---
+title: "milestone 3"
+subtitle: "PM Copilot Chatbot"
+date: today
+author:
+  - Group - Beta
+  - Member 1 - Hitanshi Dhaktode
+  - Member 2 - Shreya Mansingh Shinde
+format:
+  html:
+    toc: true
+    embed-resources: true
+mainfont: TeX Gyre Schola
+monofont: JetBrainsMono Nerd Font
+mathfont: TeX Gyre Schola Math
+jupyter: python3
+---
+
+# Intro
+
+This documents our creation of a RAG (Retrieval-Augmented Generation)
+chatbot called the **PM Copilot**. The chatbot answers product management,
+growth, and career questions by retrieving relevant passages from
+Lenny's Podcast transcripts and generating grounded, cited responses
+using a local language model via Ollama.
+
+# Data card information
+
+**Dataset name:** Lenny's Podcast Transcripts Archive
+
+- **URL:**
+  - Primary (Dropbox, shared by Lenny Rachitsky):
+    <https://www.dropbox.com/scl/fo/yxi4s2w998p1gvtpu4193/AMdNPR8AOw0lMklwtnC0TrQ?rlkey=j06x0nipoti519e0xgm23zsn9&e=1&dl=0>
+  - Community GitHub mirror:
+    <https://github.com/ChatPRD/lennys-podcast-transcripts>
+
+- **Source (original source):**
+  *Lenny's Podcast*, hosted by Lenny Rachitsky. The podcast features
+  long-form interviews with product leaders, founders, and growth
+  experts covering product management, startup strategy, experimentation,
+  pricing, leadership, and career development.
+
+- **Repository:**
+  A community-maintained GitHub repository created by Claire Vo
+  (`ChatPRD/lennys-podcast-transcripts`) that organizes and indexes
+  the transcripts by guest and topic.
+
+- **Task we intend to use it for:**
+  Question answering via retrieval-augmented generation. Given a
+  natural language question (e.g., "How do experienced PMs think about
+  product-market fit?"), the chatbot retrieves the most relevant
+  transcript excerpts and generates a grounded answer with source
+  citations (episode title, guest name).
+
+- **Size:**
+  269 episode transcripts. Each transcript ranges from approximately
+  10,000 to 30,000 words (60–120 minute episodes). Total corpus is
+  approximately 5–8 million words.
+
+- **Structure:**
+  No predefined train/test split — this is a retrieval corpus. Files
+  are organized as:
+
+  ```
+  episodes/
+    {guest-name}/
+      transcript.md    ← YAML frontmatter + full transcript text
+  ```
+
+  The YAML frontmatter in each file contains structured metadata; the
+  body contains the full spoken transcript.
+
+- **Other information:**
+  - Transcripts are conversational, multi-speaker text (host + one guest).
+  - Topics span product management, growth, hiring, pricing,
+    experimentation, org design, and career development.
+  - Metadata includes YouTube URLs for traceability back to the
+    original episode.
+  - The repository is updated periodically as new episodes are released.
+
+# Data dictionary
+
+Below is a data dictionary describing the fields present in each
+`transcript.md` file (drawn from the YAML frontmatter and transcript body).
+
+-----------------------------------------------------------
+ Field             Description                Type     Units      Example
+ ----------------- -------------------------- -------- ---------- ------------------------------------
+ guest             Name of the podcast guest  String   N/A        Shreya Ghosh
+
+ title             Full episode title         String   N/A        Category creation and brand building
+
+ youtube_url       URL to the YouTube video   String   URL        https://www.youtube.com/watch?v=...
+
+ video_id          YouTube video identifier   String   N/A        gCEaUfZUuI0
+
+ publish_date      Episode publish date       Date     YYYY-MM-DD 2022-10-27
+
+ description       Short episode summary      Text     N/A        Barbra Gago is the founder...
+
+ duration_seconds  Episode length in seconds  Float    seconds    3348.0
+
+ duration          Human-readable duration    String   MM:SS      55:48
+
+ view_count        YouTube view count         Integer  views      3496
+
+ channel           YouTube channel name       String   N/A        Lenny's Podcast
+
+ keywords          Episode topic keywords     List     N/A        growth, retention, onboarding
+
+ transcript        Full spoken transcript     Text     N/A        "When you're building a category..."
+-----------------------------------------------------------
+
+Table: Data dictionary for the Lenny's Podcast transcript files.
+
+# Steps to create the chatbot
+
+We built our chatbot following a RAG architecture using LangChain,
+ChromaDB, Ollama, and Gradio. The main adaptation from the reference
+`localRAGchatbot.qmd` is how we load the data: instead of a single PDF,
+we load 269 Markdown transcript files from the cloned GitHub repository,
+parse out the YAML frontmatter as metadata, and embed the transcript
+text in chunks. Below we walk through each step.
+
+## Prerequisites
+
+Before rendering or running this file, the following must be in place:
+
+1. The transcript repository must be cloned into the same directory as
+   this `.qmd` file:
+   ```bash
+   git clone https://github.com/ChatPRD/lennys-podcast-transcripts.git
+   ```
+2. Ollama must be installed and running in a separate terminal:
+   ```bash
+   ollama serve
+   ```
+3. The following models must be pulled via Ollama:
+   ```bash
+   ollama pull nomic-embed-text
+   ollama pull llama3.2
+   ```
+4. Required Python packages must be installed (run once in terminal):
+   ```bash
+   pip install langchain chromadb gradio ollama langchain_ollama langchain_chroma
+   pip install -U langchain-community pyyaml tqdm
+   ```
+
+## Step 1: Package imports
+
+```{python}
+import os
+import re
+import yaml
+import ollama
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.embeddings import OllamaEmbeddings
+from chromadb.config import Settings
+from chromadb import Client
+from langchain_community.vectorstores import Chroma
+import gradio as gr
+```
+
+## Step 2: Load the transcript files
+
+Each episode lives at `episodes/{guest-name}/transcript.md`. The files
+contain a YAML frontmatter block (between `---` delimiters) followed
+by the transcript text. We parse both parts so that the guest name,
+episode title, and publish date are stored as metadata alongside each
+chunk — enabling source citations in the chatbot's answers.
+
+```{python}
+def parse_transcript(filepath):
+    """Parse a transcript.md file into metadata + text."""
+    with open(filepath, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    # Split on YAML frontmatter delimiters
+    parts = content.split("---")
+    if len(parts) >= 3:
+        try:
+            frontmatter = yaml.safe_load(parts[1])
+        except yaml.YAMLError:
+            frontmatter = {}
+        transcript_text = "---".join(parts[2:]).strip()
+    else:
+        frontmatter = {}
+        transcript_text = content.strip()
+
+    return frontmatter, transcript_text
+
+
+def load_all_transcripts(episodes_dir="lennys-podcast-transcripts/episodes"):
+    """Load all transcript.md files and return LangChain Document objects."""
+    documents = []
+    episodes_path = Path(episodes_dir)
+
+    for guest_folder in sorted(episodes_path.iterdir()):
+        transcript_file = guest_folder / "transcript.md"
+        if not transcript_file.exists():
+            continue
+
+        frontmatter, text = parse_transcript(transcript_file)
+
+        if not text:
+            continue
+
+        metadata = {
+            "guest":        frontmatter.get("guest", guest_folder.name),
+            "title":        frontmatter.get("title", "Unknown Episode"),
+            "publish_date": str(frontmatter.get("publish_date", "Unknown")),
+            "youtube_url":  frontmatter.get("youtube_url", ""),
+            "source":       str(transcript_file),
+        }
+        documents.append(Document(page_content=text, metadata=metadata))
+
+    print(f"Loaded {len(documents)} transcripts.")
+    return documents
+
+
+documents = load_all_transcripts()
+```
+
+## Step 3: Split transcripts into chunks
+
+Podcast transcripts are long (10,000–30,000 words each). We split them
+into overlapping chunks of 1,000 characters with 200-character overlap
+so that context is preserved across chunk boundaries. The metadata
+(guest, title, date) is propagated to every chunk automatically by
+LangChain's text splitter.
+
+```{python}
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=200
+)
+chunks = text_splitter.split_documents(documents)
+print(f"Total chunks: {len(chunks)}")
+```
+
+## Step 4: Generate embeddings with Ollama
+
+We use `nomic-embed-text`, a fast, high-quality local embedding model
+available via Ollama. Embeddings are generated in parallel using a
+thread pool to reduce wall-clock time.
+
+To avoid repeating this expensive step on every run, we persist the
+ChromaDB vector store to disk in a folder called `chroma_db/`. The
+logic is simple: if the folder already exists, we load directly from
+disk in a matter of seconds; if it does not exist, we generate all
+embeddings and save them. This means the ~15 minute embedding step
+only ever runs once — every subsequent render or script execution
+loads the cached database instantly.
+
+```{python}
+embedding_function = OllamaEmbeddings(model="nomic-embed-text")
+
+# Path where ChromaDB will be saved to / loaded from disk
+CHROMA_PATH = "chroma_db"
+
+
+def generate_embedding(chunk):
+    return embedding_function.embed_query(chunk.page_content)
+
+
+# If the database already exists on disk, load it — takes seconds.
+# If not, generate embeddings and save to disk — takes ~15 minutes (first time only).
+if os.path.exists(CHROMA_PATH):
+    print("Loading existing ChromaDB from disk...")
+    vectorstore = Chroma(
+        collection_name="lennys_podcast",
+        embedding_function=embedding_function,
+        persist_directory=CHROMA_PATH,
+    )
+    client = vectorstore._client
+    print("Loaded successfully!")
+else:
+    print("No existing DB found. Generating embeddings (first time only)...")
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        embeddings = list(executor.map(generate_embedding, chunks))
+    print("Embeddings generated. Storing in ChromaDB...")
+
+    vectorstore = Chroma(
+        collection_name="lennys_podcast",
+        embedding_function=embedding_function,
+        persist_directory=CHROMA_PATH,
+    )
+    client = vectorstore._client
+    collection = vectorstore._collection
+
+    for idx, chunk in enumerate(chunks):
+        collection.add(
+            documents=[chunk.page_content],
+            metadatas=[{
+                "id":           idx,
+                "guest":        chunk.metadata.get("guest", "Unknown"),
+                "title":        chunk.metadata.get("title", "Unknown"),
+                "publish_date": chunk.metadata.get("publish_date", "Unknown"),
+                "youtube_url":  chunk.metadata.get("youtube_url", ""),
+            }],
+            embeddings=[embeddings[idx]],
+            ids=[str(idx)],
+        )
+    print("Embeddings stored and saved to disk successfully!")
+```
+
+## Step 6: Set up the retriever
+
+We wrap the ChromaDB collection in a LangChain retriever. For each
+user query, it returns the top 5 most semantically similar chunks.
+
+```{python}
+retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
+
+
+def retrieve_context(question):
+    """Retrieve the top-k relevant chunks and format with source labels."""
+    results = retriever.invoke(question)
+    context_parts = []
+    for doc in results:
+        guest = doc.metadata.get("guest", "Unknown")
+        title = doc.metadata.get("title", "Unknown Episode")
+        date  = doc.metadata.get("publish_date", "")
+        source_label = f"[{guest} — \"{title}\" ({date})]"
+        context_parts.append(f"{source_label}\n{doc.page_content}")
+    return "\n\n".join(context_parts)
+```
+
+## Step 7: Query the local LLM via Ollama
+
+We send the retrieved context and the user's question to `llama3.2`
+running locally via Ollama. The system prompt instructs the model to
+answer strictly from the provided transcript excerpts and to cite
+its sources.
+
+```{python}
+def query_llm(question, context):
+    system_prompt = (
+        "You are a knowledgeable PM Copilot. "
+        "Answer the user's question using ONLY the podcast transcript excerpts provided. "
+        "For each key point in your answer, cite the guest and episode title in brackets. "
+        "If the excerpts do not contain enough information to answer the question, "
+        "say so clearly and suggest what to search for instead. "
+        "Do not use any knowledge outside the provided excerpts."
+    )
+    formatted_prompt = (
+        f"Question: {question}\n\n"
+        f"Transcript excerpts:\n{context}"
+    )
+    response = ollama.chat(
+        model="llama3.2:latest",
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user",   "content": formatted_prompt},
+        ]
+    )
+    response_content = response["message"]["content"]
+    # Strip any chain-of-thought tags if present (e.g., from reasoning models)
+    final_answer = re.sub(
+        r"<think>.*?</think>", "", response_content, flags=re.DOTALL
+    ).strip()
+    return final_answer
+```
+
+## Step 8: Define the RAG pipeline
+
+The full pipeline: receive a question → retrieve relevant chunks →
+generate a cited answer.
+
+```{python}
+def rag_pipeline(question):
+    context = retrieve_context(question)
+    answer  = query_llm(question, context)
+    print(answer)
+    return answer
+
+
+def ask_question(question):
+    return rag_pipeline(question)
+```
+
+## Step 9: Gradio interface
+
+We use Gradio to create a simple chat interface accessible in the
+browser at `http://localhost:7860`.
+
+```{python}
+custom_css = """
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* { font-family: 'Inter', sans-serif !important; box-sizing: border-box; }
+
+.gradio-container {
+    background: #0a0a0a !important;
+    max-width: 100% !important;
+    padding: 8px 32px !important;
+}
+footer, .built-with { display: none !important; }
+
+.gr-row { align-items: flex-start !important; }
+.gr-group { background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; }
+
+/* Textareas */
+textarea {
+    background: #141414 !important;
+    border: 1px solid #242424 !important;
+    border-radius: 8px !important;
+    color: #ddd !important;
+    font-size: 1em !important;
+    padding: 12px !important;
+    line-height: 1.7 !important;
+}
+textarea:focus { border-color: #f5a623 !important; outline: none !important; box-shadow: none !important; }
+textarea::placeholder { color: #333 !important; }
+
+/* Labels */
+label span {
+    color: #666 !important;
+    font-size: 0.85em !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+}
+
+/* Ask button */
+.ask-btn, button.ask-btn {
+    background: #f5a623 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+    font-size: 1em !important;
+    width: 100% !important;
+    padding: 10px !important;
+    cursor: pointer !important;
+    transition: background 0.15s !important;
+}
+.ask-btn:hover { background: #d4911e !important; }
+
+/* Clear button */
+.clear-btn, button.clear-btn {
+    background: transparent !important;
+    border: 1px solid #2a2a2a !important;
+    border-radius: 8px !important;
+    color: #555 !important;
+    font-size: 0.92em !important;
+    width: 100% !important;
+    padding: 9px !important;
+    cursor: pointer !important;
+}
+.clear-btn:hover { border-color: #666 !important; color: #aaa !important; }
+
+/* Example cards */
+.ex-card {
+    background: #111 !important;
+    border: 1px solid #1e1e1e !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    color: #666 !important;
+    font-size: 0.88em !important;
+    line-height: 1.5 !important;
+    cursor: pointer !important;
+    transition: all 0.15s !important;
+    display: inline-block !important;
+    width: calc(33.3% - 10px) !important;
+    margin: 4px !important;
+}
+.ex-card:hover { border-color: #f5a623 !important; color: #ccc !important; }
+.ex-card::before { content: '"'; color: #f5a623; }
+.ex-card::after  { content: '"'; color: #f5a623; }
+"""
+
+with gr.Blocks(css=custom_css, theme=gr.themes.Base()) as interface:
+
+    # ── Navbar + Hero ──
+    gr.HTML("""
+    <div style="display:flex;justify-content:space-between;align-items:center;
+                padding:10px 0 16px;border-bottom:1px solid #1a1a1a;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:9px;">
+            <div style="width:32px;height:32px;background:#f5a623;border-radius:7px;
+                        display:flex;align-items:center;justify-content:center;font-size:1em;">🎙️</div>
+            <span style="font-weight:700;color:#f0f0f0;font-size:1.1em;">PM Copilot</span>
+        </div>
+        <span style="color:#444;font-size:0.85em;border:1px solid #1e1e1e;
+                     border-radius:20px;padding:5px 14px;">🎙️ Powered by Lenny's Podcast</span>
+    </div>
+
+    <div style="text-align:center;padding:8px 0 18px;">
+        <div style="display:inline-block;background:#141414;border:1px solid #222;
+                    border-radius:20px;padding:4px 14px;color:#f5a623;font-size:0.72em;
+                    font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;">
+            ✦ AI-Powered PM Knowledge
+        </div>
+        <h1 style="font-size:2.4em;font-weight:900;color:#fff;margin:0 0 8px;line-height:1.2;
+                   background:none!important;-webkit-text-fill-color:#fff!important;animation:none!important;">
+            Every PM answer, <span style="color:#f5a623;">one question away.</span>
+        </h1>
+        <p style="color:#555;font-size:0.92em;margin:0 0 16px;">
+            269 episodes of Lenny's Podcast distilled into an AI that gives you expert product management advice instantly.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:7px;">
+            <span style="border:1px solid #222;border-radius:20px;padding:5px 16px;color:#666;font-size:0.82em;">Prioritization</span>
+            <span style="border:1px solid #222;border-radius:20px;padding:5px 16px;color:#666;font-size:0.82em;">Growth Loops</span>
+            <span style="border:1px solid #222;border-radius:20px;padding:5px 16px;color:#666;font-size:0.82em;">Product Sense</span>
+            <span style="border:1px solid #222;border-radius:20px;padding:5px 16px;color:#666;font-size:0.82em;">User Research</span>
+            <span style="border:1px solid #222;border-radius:20px;padding:5px 16px;color:#666;font-size:0.82em;">Roadmapping</span>
+            <span style="border:1px solid #222;border-radius:20px;padding:5px 16px;color:#666;font-size:0.82em;">Metrics &amp; KPIs</span>
+        </div>
+    </div>
+    """)
+
+    # ── Side by side panels ──
+    with gr.Row():
+
+        with gr.Column(scale=1):
+            gr.HTML("""
+            <div style="background:#111;border:1px solid #1e1e1e;border-radius:12px;padding:16px 18px;">
+                <div style="color:#aaa;font-size:0.88em;font-weight:600;margin-bottom:12px;">↗️ &nbsp;Your Question</div>
+            """)
+            question_input = gr.Textbox(
+                lines=8,
+                placeholder="Type your product management question here...",
+                show_label=False,
+                container=False,
+            )
+            gr.HTML("""
+                <div style="border-top:1px solid #1e1e1e;margin-top:12px;padding-top:12px;">
+                    <span style="color:#2e2e2e;font-size:0.78em;">Press ⌘ + Enter to send</span>
+                </div>
+            """)
+            with gr.Row():
+                clear_btn  = gr.Button("✕  Clear",          elem_classes=["clear-btn"])
+                submit_btn = gr.Button("Ask PM Copilot →",  elem_classes=["ask-btn"])
+            gr.HTML("</div>")
+
+        with gr.Column(scale=1):
+            gr.HTML("""
+            <div style="background:#111;border:1px solid #1e1e1e;border-radius:12px;padding:16px 18px;">
+                <div style="color:#aaa;font-size:0.88em;font-weight:600;margin-bottom:12px;">💬 &nbsp;Answer</div>
+            """)
+            answer_output = gr.Textbox(
+                lines=11,
+                placeholder="Your answer will appear here with citations to specific guests and episodes...",
+                show_label=False,
+                interactive=False,
+                container=False,
+            )
+            gr.HTML("</div>")
+
+    # ── Example questions ──
+    gr.HTML("""
+    <div style="margin-top:20px;">
+        <div style="text-align:center;color:#333;font-size:0.72em;font-weight:700;
+                    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Try Asking</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;">
+            <div class="ex-card" onclick="document.querySelector('textarea').value=this.innerText.slice(1,-1);document.querySelector('textarea').dispatchEvent(new Event('input',{bubbles:true}))">How should I prioritize features using the RICE framework?</div>
+            <div class="ex-card" onclick="document.querySelector('textarea').value=this.innerText.slice(1,-1);document.querySelector('textarea').dispatchEvent(new Event('input',{bubbles:true}))">What are the best practices for running user interviews?</div>
+            <div class="ex-card" onclick="document.querySelector('textarea').value=this.innerText.slice(1,-1);document.querySelector('textarea').dispatchEvent(new Event('input',{bubbles:true}))">How do I define and track North Star metrics?</div>
+            <div class="ex-card" onclick="document.querySelector('textarea').value=this.innerText.slice(1,-1);document.querySelector('textarea').dispatchEvent(new Event('input',{bubbles:true}))">What's the difference between outcome vs output roadmaps?</div>
+            <div class="ex-card" onclick="document.querySelector('textarea').value=this.innerText.slice(1,-1);document.querySelector('textarea').dispatchEvent(new Event('input',{bubbles:true}))">How do top PMs think about product-market fit?</div>
+            <div class="ex-card" onclick="document.querySelector('textarea').value=this.innerText.slice(1,-1);document.querySelector('textarea').dispatchEvent(new Event('input',{bubbles:true}))">What growth loops work best for B2B SaaS products?</div>
+        </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:16px 0 4px;
+                border-top:1px solid #141414;margin-top:16px;color:#2a2a2a;font-size:0.75em;">
+        <span>Built for product people.</span>
+        <span>© 2026 PM Copilot</span>
+    </div>
+    """)
+
+    # ── Wire up ──
+    submit_btn.click(fn=ask_question, inputs=question_input, outputs=answer_output)
+    clear_btn.click(fn=lambda: ("", ""), outputs=[question_input, answer_output])
+    question_input.submit(fn=ask_question, inputs=question_input, outputs=answer_output)
+```
+
+The `interface.launch()` line is commented out for rendering purposes.
+To run the chatbot interactively, either uncomment that line and re-run
+the chunks, or run the standalone script directly from your terminal:
+
+```bash
+#python3 chatbot.py
+```
+
+
+Then open the localhost url in your browser. On the first run, the embedding step will take approximately 15 minutes to process all
+269 transcripts. Every subsequent run loads instantly from the saved `chroma_db/` folder on disk.
+
+```{python}
+#interface.launch(debug=True)
+```
+
+## User Interface
+We built a custom web interface using **Gradio** to make the PM Copilot
+chatbot accessible and easy to use. The interface was designed to feel
+like a real product.
+
+![PM Copilot chatbot interface](screenshot.png)
+
+## Example questions to try
+
+Once the interface is running, try prompts such as:
+
+- "How do experienced PMs think about product-market fit?"
+- "What are the best onboarding metrics for a B2B SaaS product?"
+- "How do strong PMs structure customer discovery interviews?"
+- "What do Lenny's guests say about hiring your first product designer?"
+- "How should I think about prioritization trade-offs on the roadmap?"
