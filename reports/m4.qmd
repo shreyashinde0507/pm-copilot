@@ -160,18 +160,18 @@ To understand how different language models perform on our PM Copilot task, we e
 
 **Comparison Results:**
 
-| Model | Cost per 1K tokens | Total Cost | Response Time | Quality Score | Token Count (Input/Output) |
+| Model | Cost per 1M tokens | Total Cost | Response Time | Quality Score | Token Count (Input/Output) |
 |-------|-------------------|------------|---------------|---------------|----------------------------|
-| Claude Opus 4.6 | \$15.00 / \$75.00 | \$0.3256 | 15.29s | 9.8/10 | 1,158 / 637 |
+| Claude Opus 4.6 | \$5.00 / \$25.00 | \$0.1085 | 15.29s | 9.8/10 | 1,158 / 637 |
 | Claude Sonnet 4.5 | \$3.00 / \$15.00 | \$0.0403 | 6.67s | 8.5/10 | 1,157 / 306 |
-| Claude Haiku 4.5 | \$0.80 / \$4.00 | \$0.0104 | 3.48s | 8.3/10 | 1,157 / 286 |
+| Claude Haiku 4.5 | \$1.00 / \$5.00 | \$0.0129 | 3.48s | 8.3/10 | 1,157 / 286 |
 | Local Llama 3.2 | \$0.00 / \$0.00 | \$0.00 | 11.45s | 8.8/10 | 1,081 / 358 |
 
-*Note: Cost per 1K tokens shown as Input / Output pricing. Claude models accessed via Anthropic API; Local Llama 3.2 runs via Ollama.*
+*Note: Cost per 1M tokens shown as Input / Output pricing. Claude models accessed via Anthropic API; Local Llama 3.2 runs via Ollama.*
 
 **Key Observations:**
 
-- **Claude Opus 4.6** achieves the highest quality (9.8/10) but is the slowest (15.29s) and most expensive (\$0.33 per 5-question batch)
+- **Claude Opus 4.6** achieves the highest quality (9.8/10) but is the slowest (15.29s) and most expensive (\$0.11 per 5-question batch)
 - **Claude Haiku 4.5** is the fastest (3.48s) and cheapest cloud option (\$0.01) while maintaining good quality (8.3/10)
 - **Claude Sonnet 4.5** provides balanced performance (8.5/10 quality, 6.67s, \$0.04 cost)
 - **Local Llama 3.2** achieves strong quality (8.8/10) at zero marginal cost, though slower than cloud options
@@ -191,14 +191,14 @@ Where all metrics are normalized to a 0-1 scale (higher = better). We assigned 4
 
 | Rank | Model | Weighted Score | Quality (norm) | Speed (norm) | Cost (norm) |
 |------|-------|----------------|----------------|--------------|-------------|
-| 1st | **Claude Haiku 4.5** | **0.922** | 0.830 | 1.000 | 0.968 |
-| 2nd | Claude Sonnet 4.5 | 0.822 | 0.850 | 0.730 | 0.876 |
-| 3rd | Local Llama 3.2 | 0.750 | 0.880 | 0.325 | 1.000 |
+| 1st | **Claude Haiku 4.5** | **0.896** | 0.830 | 1.000 | 0.881 |
+| 2nd | Local Llama 3.2 | 0.750 | 0.880 | 0.325 | 1.000 |
+| 3rd | Claude Sonnet 4.5 | 0.748 | 0.850 | 0.730 | 0.629 |
 | 4th | Claude Opus 4.6 | 0.392 | 0.980 | 0.000 | 0.000 |
 
 *Note: Normalized scores are on 0-1 scale where 1.0 is optimal. Speed and cost are inverted (faster/cheaper = higher score).*
 
-**Recommendation:** **Claude Haiku 4.5** achieves the highest weighted score (0.922/1.0), excelling across all three dimensions with strong quality (0.83), fastest speed (1.0), and lowest cost (0.968). While Opus offers the highest raw quality (0.98), its extremely slow speed and high cost result in the lowest overall score (0.392). For production use, Haiku provides the optimal balance. For budget-constrained scenarios, **Local Llama 3.2** (score: 0.750) offers strong quality at zero cost, ideal for student projects.
+**Recommendation:** **Claude Haiku 4.5** achieves the highest weighted score (0.896/1.0), with strong quality (0.83), the fastest speed (1.0), and the lowest cost of the cloud models (0.881). While Opus offers the highest raw quality (0.98), its extremely slow speed and high cost result in the lowest overall score (0.392). For production use, Haiku provides the optimal balance. For budget-constrained scenarios, **Local Llama 3.2** (score: 0.750, nearly tied with Sonnet at 0.748) offers strong quality at zero cost, ideal for student projects.
 
 ### Inspect AI Framework Evaluation
 
