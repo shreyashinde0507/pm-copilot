@@ -31,8 +31,8 @@ MODELS = [
     {
         "name": "Claude Opus 4.6",
         "id": "claude-opus-4-6-20250514",
-        "input_price": 15.00,  # per 1M tokens
-        "output_price": 75.00,
+        "input_price": 5.00,  # per 1M tokens
+        "output_price": 25.00,
     },
     {
         "name": "Claude Sonnet 4.5",
@@ -43,8 +43,8 @@ MODELS = [
     {
         "name": "Claude Haiku 4.5",
         "id": "claude-haiku-4-5-20251001",
-        "input_price": 0.80,
-        "output_price": 4.00,
+        "input_price": 1.00,
+        "output_price": 5.00,
     },
 ]
 

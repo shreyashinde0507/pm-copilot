@@ -210,8 +210,8 @@ def try_opus_model(retrieve_context):
         avg_response_time = total_time / len(PM_QUESTIONS)
 
         # Opus 4.6 pricing
-        input_cost = (total_input_tokens / 1_000_000) * 15.00
-        output_cost = (total_output_tokens / 1_000_000) * 75.00
+        input_cost = (total_input_tokens / 1_000_000) * 5.00
+        output_cost = (total_output_tokens / 1_000_000) * 25.00
         total_cost = input_cost + output_cost
 
         summary = {
@@ -223,8 +223,8 @@ def try_opus_model(retrieve_context):
             "total_output_tokens": total_output_tokens,
             "avg_input_tokens": round(total_input_tokens / len(PM_QUESTIONS)),
             "avg_output_tokens": round(total_output_tokens / len(PM_QUESTIONS)),
-            "input_cost_per_1k": 15.00 / 1000,
-            "output_cost_per_1k": 75.00 / 1000,
+            "input_cost_per_1k": 5.00 / 1000,
+            "output_cost_per_1k": 25.00 / 1000,
             "total_cost": round(total_cost, 4),
             "results": results,
         }

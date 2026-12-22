@@ -30,7 +30,7 @@
       "name": "Claude Opus 4.6",
       "quality": 9.8,
       "speed": 15.29,
-      "cost": 0.3256,
+      "cost": 0.1085,
       "speed_score": 0.0,
       "cost_score": 0.0,
       "Balanced_score": 3.9200000000000004,
@@ -44,23 +44,23 @@
       "speed": 6.67,
       "cost": 0.0403,
       "speed_score": 7.298899237933954,
-      "cost_score": 8.76228501228501,
-      "Balanced_score": 8.21835527506569,
-      "Quality-Focused_score": 8.312236850043792,
-      "Student/Hobbyist_score": 8.450977391832598,
-      "Production_score": 7.951906621423979
+      "cost_score": 6.285714285714286,
+      "Balanced_score": 7.475384057094473,
+      "Quality-Focused_score": 7.816922704729648,
+      "Student/Hobbyist_score": 7.212692028547236,
+      "Production_score": 7.456592476109834
     },
     {
       "name": "Claude Haiku 4.5",
       "quality": 8.3,
       "speed": 3.48,
-      "cost": 0.0104,
+      "cost": 0.0129,
       "speed_score": 10.0,
-      "cost_score": 9.68058968058968,
-      "Balanced_score": 9.224176904176904,
-      "Quality-Focused_score": 8.916117936117937,
-      "Student/Hobbyist_score": 9.24529484029484,
-      "Production_score": 9.426117936117937
+      "cost_score": 8.811059907834101,
+      "Balanced_score": 8.96331797235023,
+      "Quality-Focused_score": 8.742211981566822,
+      "Student/Hobbyist_score": 8.810529953917051,
+      "Production_score": 9.25221198156682
     },
     {
       "name": "Local Llama 3.2",

@@ -52,10 +52,10 @@ These results use an index of **20 episodes (2,329 chunks)**, not the full archi
 
 | Model | Quality (0-10) | Avg. response time | Total cost | Weighted score |
 |---|---|---|---|---|
-| Claude Haiku 4.5 | 8.3 | 3.48 s | $0.0104 | **0.922** |
-| Claude Sonnet 4.5 | 8.5 | 6.67 s | $0.0403 | 0.822 |
+| Claude Haiku 4.5 | 8.3 | 3.48 s | $0.0129 | **0.896** |
 | Llama 3.2 (local) | 8.8 | 11.45 s | $0 | 0.750 |
-| Claude Opus 4.6 | 9.8 | 15.29 s | $0.3256 | 0.392 |
+| Claude Sonnet 4.5 | 8.5 | 6.67 s | $0.0403 | 0.748 |
+| Claude Opus 4.6 | 9.8 | 15.29 s | $0.1085 | 0.392 |
 
 Weighted score = 40% quality + 30% speed + 30% cost, each normalized to 0-1.
 
@@ -63,7 +63,7 @@ Weighted score = 40% quality + 30% speed + 30% cost, each normalized to 0-1.
 
 - The quality score is a simple heuristic (answer length, citations, PM keywords, action words), not a human or model judgment.
 - The samples are small: 5 and 10 questions.
-- Costs use the per-token prices written in the evaluation scripts, which may differ from current list prices.
+- Costs use Anthropic list prices per million tokens (input/output): Opus 4.6 $5/$25, Sonnet 4.5 $3/$15, Haiku 4.5 $1/$5. Llama counts only API cost, not hardware or electricity.
 
 ### Reproduce it
 

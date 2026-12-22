@@ -9,21 +9,11 @@
       "name": "Claude Haiku 4.5",
       "quality_raw": 8.3,
       "speed_raw": 3.48,
-      "cost_raw": 0.0104,
+      "cost_raw": 0.0129,
       "quality_norm": 0.8300000000000001,
       "speed_norm": 1.0,
-      "cost_norm": 0.968058968058968,
-      "final_score": 0.9224176904176905
-    },
-    {
-      "name": "Claude Sonnet 4.5",
-      "quality_raw": 8.5,
-      "speed_raw": 6.67,
-      "cost_raw": 0.0403,
-      "quality_norm": 0.85,
-      "speed_norm": 0.7298899237933955,
-      "cost_norm": 0.8762285012285013,
-      "final_score": 0.8218355275065691
+      "cost_norm": 0.8811059907834102,
+      "final_score": 0.8963317972350231
     },
     {
       "name": "Local Llama 3.2",
@@ -36,10 +26,20 @@
       "final_score": 0.7495444538526673
     },
     {
+      "name": "Claude Sonnet 4.5",
+      "quality_raw": 8.5,
+      "speed_raw": 6.67,
+      "cost_raw": 0.0403,
+      "quality_norm": 0.85,
+      "speed_norm": 0.7298899237933955,
+      "cost_norm": 0.6285714285714286,
+      "final_score": 0.7475384057094472
+    },
+    {
       "name": "Claude Opus 4.6",
       "quality_raw": 9.8,
       "speed_raw": 15.29,
-      "cost_raw": 0.3256,
+      "cost_raw": 0.1085,
       "quality_norm": 0.9800000000000001,
       "speed_norm": 0.0,
       "cost_norm": 0.0,

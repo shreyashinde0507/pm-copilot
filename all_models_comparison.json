@@ -63,9 +63,9 @@
     "total_output_tokens": 1432,
     "avg_input_tokens": 1157,
     "avg_output_tokens": 286,
-    "input_cost_per_1k": 0.0008,
-    "output_cost_per_1k": 0.004,
-    "total_cost": 0.0104,
+    "input_cost_per_1k": 0.001,
+    "output_cost_per_1k": 0.005,
+    "total_cost": 0.0129,
     "results": [
       {
         "question": "How should I prioritize features using the RICE framework?",
