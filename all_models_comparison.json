@@ -1,0 +1,167 @@
+[
+  {
+    "model_name": "Claude Sonnet 4.5",
+    "model_id": "claude-sonnet-4-5-20250929",
+    "avg_quality_score": 8.5,
+    "avg_response_time": 6.67,
+    "total_input_tokens": 5784,
+    "total_output_tokens": 1531,
+    "avg_input_tokens": 1157,
+    "avg_output_tokens": 306,
+    "input_cost_per_1k": 0.003,
+    "output_cost_per_1k": 0.015,
+    "total_cost": 0.0403,
+    "results": [
+      {
+        "question": "How should I prioritize features using the RICE framework?",
+        "answer": "Based on the transcript excerpts provided, I cannot find specific information about how to prioritize features using the RICE framework. \n\nThe excerpts discuss prioritization in general terms, but none of them specifically mention or explain the RICE framework (Reach, Impact, Confidence, Effort). \n\nThe closest relevant insight is from [Annie Pearl \u2014 \"Behind the scenes of Calendly's rapid growth | Annie Pearl (CPO)\"], who emphasizes that prioritization frameworks should \"force you to create clarity around where you're going to play and where you're not going to play\" and help \"the product team hone in on delivering value for a very clear set of people versus trying to build something for everyone.\"\n\nTo get specific guidance on implementing the RICE framework, you would need transcript excerpts that explicitly discuss this prioritization method.",
+        "input_tokens": 890,
+        "output_tokens": 178,
+        "response_time": 4.389142990112305,
+        "quality_score": 8.5
+      },
+      {
+        "question": "What are the best practices for running user interviews?",
+        "answer": "Based on the provided transcript excerpts, I can share some best practices for running user interviews, though the excerpts contain limited direct guidance on this topic:\n\n## Key Best Practices\n\n**1. Focus on Understanding, Not Finding Solutions**\n\nThe most important principle is that you should \"seek to understand\" rather than seek solutions directly from customers. [Adam Fishman \u2014 \"How to build a high-performing growth team | Adam Fishman (Patreon, Lyft, Imperfect Foods)\"]\n\n**2. Build Your Customer Model**\n\nUser research should inform your mental model of the customer, and that model then informs what you build. As noted, \"user research informs your model of your customer and that model informs what you build. And the more user research you do, the more your model evolves to help you understand the customer.\" [Adam Fishman \u2014 \"How to build a high-performing growth team | Adam Fishman (Patreon, Lyft, Imperfect Foods)\"]\n\n**3. Listen for the Customer's Language**\n\nWhen interviewing customers, they will sometimes \"literally give us the words\" that can be helpful for alignment and communication. [Andy Raskin \u2014 \"The power of strategic narrative | Andy Raskin\"]\n\n## Limitation\n\nThe provided excerpts don't contain detailed tactical advice on conducting user interviews (e.g., specific question frameworks, interview structure, how many interviews to conduct, or techniques for probing deeper). For comprehensive best practices on the mechanics of running user interviews, additional sources would be needed.",
+        "input_tokens": 1354,
+        "output_tokens": 340,
+        "response_time": 7.925887107849121,
+        "quality_score": 9.0
+      },
+      {
+        "question": "How do I define and track North Star metrics?",
+        "answer": "Based on the transcript excerpts provided, here's guidance on defining and tracking North Star metrics:\n\n## Defining Your North Star Metric\n\n**Connect to Customer and Company Outcomes**: Your North Star metric should \"best match the overall customer outcome that mirrors the company outcome as well\" [Ami Vora, \"Making an impact through authenticity and curiosity\"]. The key is finding a metric that simultaneously reflects what customers need and what drives business performance.\n\n**Break Down Into Team-Level Metrics**: Create a \"metrics tree that ladder up to revenue, GMV, something like that\" where \"each team should have different goals\" [Ami Vora, \"Making an impact through authenticity and curiosity\"]. You can \"break it down into smaller pieces and assign those out to teams\" - but ensure these metrics are genuinely \"connected to that output metric. You don't want to create a metric that's disconnected just to make a team feel good\" [Ami Vora, \"Making an impact through authenticity and curiosity\"].\n\n**Make It Memorable and Actionable**: The power of a good metric isn't just the number itself - \"it's the designing it to be understood and communicated. What I think is fabulous about it is that you are talking about it now because it's memorable and it got people to take the right actions to start chasing the goal\" [Adriel Frederick, \"Humanizing product development\"].\n\n**Balance Measurability with Impact**: Consider \"this balance between it's actually the best metric versus it's something they can move and understand and it's easy to watch and it's movable\" [Ami Vora, \"Making an impact through authenticity and curiosity\"].\n\nThe excerpts don't provide specific guidance on tracking mechanisms or cadences for North Star metrics.",
+        "input_tokens": 1098,
+        "output_tokens": 390,
+        "response_time": 7.444210767745972,
+        "quality_score": 9.0
+      },
+      {
+        "question": "What's the difference between outcome vs output roadmaps?",
+        "answer": "Based on the transcript excerpts provided, I don't have enough information to directly answer the question about the difference between outcome versus output roadmaps. \n\nThe excerpts touch on related concepts but don't explicitly define or compare these two types of roadmaps:\n\n- [Ami Vora \u2014 \"Making an impact through authenticity and curiosity | Ami Vora (CPO at Faire, ex-WhatsApp, FB, IG)\"] mentions \"meaningful outcome\" in the context of looking at information and pattern recognition, but doesn't define outcome roadmaps specifically.\n\n- [Amjad Masad \u2014 \"Behind the product: Replit | Amjad Masad (co-founder and CEO)\"] discusses roadmaps in general, advocating for flexibility and being \"not stuck with roadmaps\" to allow for quick priority shifts, but doesn't distinguish between outcome and output approaches.\n\nTo properly answer your question about the difference between outcome versus output roadmaps, I would need transcript excerpts that explicitly discuss these two roadmap philosophies and their distinctions.",
+        "input_tokens": 1177,
+        "output_tokens": 237,
+        "response_time": 6.6522791385650635,
+        "quality_score": 7.0
+      },
+      {
+        "question": "How do experienced PMs think about product-market fit?",
+        "answer": "Based on the provided transcript excerpts, here's how experienced PMs think about product-market fit:\n\n## Product-Market Fit is Context-Dependent and Can Be Lost\n\n**The market itself changes, requiring you to reassess fit.** Adam Grenier emphasizes that product-market fit isn't permanent: \"Start by assuming you no longer have product market fit, because you had product market fit in a different market. It's a different market now, so you have to start over.\" [Adam Grenier \u2014 \"When to invest in new acquisition channels | Adam Grenier (Uber, MasterClass)\"]\n\n## The TAM-PMF Alignment Problem\n\n**A major red flag is when your TAM (Total Addressable Market) and product-market fit use different definitions.** Grenier notes this is \"probably the biggest flag that I see with a lot of companies that claim to have product market fit, which is your TAM and your product market fit are not using the same definition.\" [Adam Grenier \u2014 \"When to invest in new acquisition channels | Adam Grenier (Uber, MasterClass)\"]\n\n## The Early Adopter Challenge\n\n**Companies often underestimate how difficult it is to expand beyond early adopters.** Using Clubhouse as an example, Grenier suggests they may have \"leaned into the broader audience maybe quicker than they should have\" and questions whether they could have \"built some experiments, or tools, or features that maybe stress tested will this work in an ongoing fashion.\" [Adam Grenier \u2014 \"When to invest in new acquisition channels | Adam Grenier (Uber, MasterClass)\"]\n\nThe excerpts don't provide more detailed frameworks or specific methodologies for assessing product-market fit beyond these cautionary insights.",
+        "input_tokens": 1265,
+        "output_tokens": 386,
+        "response_time": 6.955698251724243,
+        "quality_score": 9.0
+      }
+    ]
+  },
+  {
+    "model_name": "Claude Haiku 4.5",
+    "model_id": "claude-haiku-4-5-20251001",
+    "avg_quality_score": 8.3,
+    "avg_response_time": 3.48,
+    "total_input_tokens": 5784,
+    "total_output_tokens": 1432,
+    "avg_input_tokens": 1157,
+    "avg_output_tokens": 286,
+    "input_cost_per_1k": 0.0008,
+    "output_cost_per_1k": 0.004,
+    "total_cost": 0.0104,
+    "results": [
+      {
+        "question": "How should I prioritize features using the RICE framework?",
+        "answer": "I appreciate your question about the RICE framework, but I need to be transparent: **the transcript excerpts provided do not contain information about how to use the RICE framework for prioritization.**\n\nThe excerpts discuss prioritization approaches from several product leaders, but none of them specifically explain or teach the RICE framework (Reach, Impact, Confidence, Effort). \n\nWhat the transcripts do cover are some general prioritization principles:\n\n- **Start with strategic clarity**: Annie Pearl emphasizes that you should first establish clear strategy about \"where you're going to play and where you're not going to play\" before prioritizing product work, as this helps you focus on delivering value to a specific set of people rather than trying to build for everyone [Annie Pearl \u2014 \"Behind the scenes of Calendly's rapid growth\" (2023-02-26)]\n\n- **Align with goals**: Adam Grenier mentions that when exploring new initiatives, you should understand \"the overlap between what the customers need is, what your company's goals are, and what [the initiative] actually does really well\" [Adam Grenier \u2014 \"When to invest in new acquisition channels\" (2022-09-15)]\n\nTo learn specifically how to apply the RICE framework, you would need different source material that directly explains that methodology.",
+        "input_tokens": 890,
+        "output_tokens": 278,
+        "response_time": 3.0536439418792725,
+        "quality_score": 10.0
+      },
+      {
+        "question": "What are the best practices for running user interviews?",
+        "answer": "# Best Practices for Running User Interviews\n\nBased on the transcript excerpts provided, here are the key practices mentioned:\n\n## Focus on Understanding, Not Solutions\n\nThe most important principle is that **user research should inform your mental model of the customer, not directly dictate what you build**. [Adam Fishman \u2014 \"How to build a high-performing growth team\"] explains: \"Seeking the solution in a customer interview is never going to work, right? You seek to understand and then you take that away and you can think through what the model should look like and how things should change as a result.\"\n\n## Listen for Customer Language\n\nWhen interviewing customers, pay attention to their own language and terminology. [Andy Raskin \u2014 \"The power of strategic narrative\"] notes that \"sometimes the customers will literally give us the words and that can be helpful in sort of aligning if we have differences.\"\n\n## Recognize the Iterative Nature\n\nUser interviews are part of an iterative process. [Andy Raskin \u2014 \"The power of strategic narrative\"] emphasizes that \"if this were easy to just get all... interview everybody, come up with it, they would've done it. So it's going to be wrong\" on the first attempt\u2014meaning you should expect to refine your understanding and hypotheses over time.\n\n**Limitation:** The provided excerpts do not contain detailed tactical information about interview structure, questioning techniques, sample sizes, or other operational aspects of conducting user interviews.",
+        "input_tokens": 1354,
+        "output_tokens": 313,
+        "response_time": 3.4285619258880615,
+        "quality_score": 9.0
+      },
+      {
+        "question": "How do I define and track North Star metrics?",
+        "answer": "# Defining and Tracking North Star Metrics\n\nBased on the provided transcripts, here's how to approach North Star metrics:\n\n## Definition and Structure\n\nYour North Star should be **something that \"best matches the overall customer outcome that mirrors the company outcome as well\"** [Ami Vora \u2014 \"Making an impact through authenticity and curiosity\"]. The key is creating a **metrics tree where each team has different goals that ladder up to a primary outcome like revenue or GMV** [Ami Vora \u2014 \"Making an impact through authenticity and curiosity\"].\n\n## Design Principles\n\n**Make it memorable and actionable.** The metric itself doesn't need to be magical\u2014what matters is that it's \"designed to be understood and communicated\" so it's \"memorable and got people to take the right actions\" [Adriel Frederick \u2014 \"Humanizing product development\"]. Generic statements won't work as well as a specific, concrete metric that teams can rally around.\n\n**Ensure genuine connection.** As Ami Vora emphasizes: \"you have to have faith that it is actually connected to that output metric. You don't want to create a metric that's disconnected just to make a team feel good. It really does need to solve the customer problem and that's reflected in company's performance\" [Ami Vora \u2014 \"Making an impact through authenticity and curiosity\"].\n\n## Tracking Approach\n\n**Break down into smaller pieces.** Rather than tracking only the top-level metric, \"breaking down into smaller pieces and assigning those out to teams\" makes them more manageable and actionable [Ami Vora \u2014 \"Making an impact through authenticity and curiosity\"].\n\nUnfortunately, the provided excerpts don't contain specific guidance on implementation mechanics for tracking North Star metrics over time.",
+        "input_tokens": 1098,
+        "output_tokens": 388,
+        "response_time": 3.9082279205322266,
+        "quality_score": 10.0
+      },
+      {
+        "question": "What's the difference between outcome vs output roadmaps?",
+        "answer": "I appreciate your question, but I need to be honest: **the provided transcript excerpts do not contain information about the difference between outcome vs output roadmaps.**\n\nWhile the excerpts do mention outcomes and roadmaps in various contexts\u2014such as Ami Vora discussing meaningful outcomes, Amjad Masad talking about the challenges of rigid roadmaps in fast-moving environments, and others discussing product strategy\u2014none of them specifically define or compare outcome roadmaps versus output roadmaps as distinct product management approaches.\n\nTo answer your question properly, I would need transcript excerpts that explicitly explain these two roadmap types and their differences.",
+        "input_tokens": 1177,
+        "output_tokens": 138,
+        "response_time": 2.7035939693450928,
+        "quality_score": 3.5
+      },
+      {
+        "question": "How do experienced PMs think about product-market fit?",
+        "answer": "# How Experienced PMs Think About Product-Market Fit\n\nBased on the transcripts, experienced PMs view product-market fit with important nuances:\n\n## PMF is Market-Dependent, Not Permanent\n\n[Adam Grenier] emphasizes that product-market fit is tied to a specific market context. He advises: \"Start by assuming you no longer have product market fit, because you had product market fit in a different market. It's a different market now, so you have to start over.\" This suggests experienced PMs recognize that market changes can invalidate previous PMF assumptions.\n\n## Misalignment Between TAM and PMF Definition\n\n[Adam Grenier] identifies a critical red flag he sees frequently: \"your TAM and your product market fit are not using the same definition.\" This suggests experienced PMs think carefully about whether PMF in an initial niche will translate to broader markets. He notes this as \"probably the biggest challenge\" and \"biggest flag\" he encounters with companies claiming to have PMF.\n\n## Testing Beyond Early Adopters\n\nRelated to this, [Adam Grenier] discusses the challenge of scaling beyond initial early adopter audiences, suggesting that experienced PMs recognize the need to \"stress test\" whether product-market fit holds as you expand to broader audiences\u2014rather than assuming early traction automatically scales.\n\nThe transcripts don't contain more detailed frameworks on how PMs systematically evaluate or maintain PMF beyond these market-context considerations.",
+        "input_tokens": 1265,
+        "output_tokens": 315,
+        "response_time": 4.286920785903931,
+        "quality_score": 9.0
+      }
+    ]
+  },
+  {
+    "model_name": "Local Llama 3.2",
+    "model_id": "llama3.2:latest",
+    "avg_quality_score": 8.8,
+    "avg_response_time": 11.45,
+    "total_input_tokens": 5406,
+    "total_output_tokens": 1792,
+    "avg_input_tokens": 1081,
+    "avg_output_tokens": 358,
+    "input_cost_per_1k": 0.0,
+    "output_cost_per_1k": 0.0,
+    "total_cost": 0.0,
+    "results": [
+      {
+        "question": "How should I prioritize features using the RICE framework?",
+        "answer": "Based on the provided transcript excerpts, here are some key points about prioritizing features using the RICE framework:\n\n* The RICE framework helps create clarity around where to focus development efforts by dividing customers into four categories: Must-Haves (R), Important but Nice-to-Haves (I), Could-Haves (C), and Won't-Haves (W). \n[Annie Pearl \u2014 \"Behind the scenes of Calendly\u2019s rapid growth | Annie Pearl (CPO)\" (2023-02-26)]\n\n* A key part of prioritization is identifying who your target audience is, as this helps you focus on delivering value to a specific group rather than trying to build for everyone. \n[Annie Pearl \u2014 \"Behind the scenes of Calendly\u2019s rapid growth | Annie Pearl (CPO)\" (2023-02-26)]\n\n* It's also important to figure out who those target audience members are and what their needs are, which is a key part of understanding where to play versus where not to play. \n[Annie Pearl \u2014 \"Behind the scenes of Calendly\u2019s rapid growth | Annie Pearl (CPO)\" (2023-02-26)]\n\nUnfortunately, none of the other excerpts provide specific information on the RICE framework or prioritization strategies.",
+        "input_tokens": 783,
+        "output_tokens": 278,
+        "response_time": 11.528292894363403,
+        "quality_score": 8.0
+      },
+      {
+        "question": "What are the best practices for running user interviews?",
+        "answer": "Based on the provided transcript excerpts, it appears that there are some best practices for running user interviews that can be gathered. However, I would like to clarify that the following points are not explicitly stated as \"best practices,\" but rather offer insights into how to approach user research:\n\n1. **Seek understanding over seeking a solution** [Adam Fishman \u2014 \"How to build a high-performing growth team | Adam Fishman (Patreon, Lyft, Imperfect Foods)\"]\nLenny (00:20:56): Seeking the solution in a customer interview is never going to work... You seek to understand and then you take that away and you can think through what the model should look like and how things should change as a result.\n\n2. **Collaborate with stakeholders** [Andy Raskin \u2014 \"The power of strategic narrative | Andy Raskin\"]\nAndy Raskin (00:53:34): I also start working with the CEO one-on-one... And then we present this first version to the team and think about what's happening.\n\n3. **Use AI-powered tools** [Aishwarya Naresh Reganti + Kiriti Badam \u2014 \"Why most AI products fail: Lessons from 50+ AI deployments at OpenAI, Google & Amazon\"]\nAishwarya Naresh Reganti (00:04:14): Strella changes that... It's the first platform that uses AI to run and analyze in depth interviews automatically...\n\nWhile there is no clear list of \"best practices\" provided in the excerpts, it appears that running user interviews involves seeking understanding over solutions, collaborating with stakeholders, and using AI-powered tools to facilitate research.\n\nIf you would like me to explore specific aspects of user interviews further or clarify any points, I'd be happy to try!",
+        "input_tokens": 1245,
+        "output_tokens": 412,
+        "response_time": 12.733882904052734,
+        "quality_score": 9.0
+      },
+      {
+        "question": "How do I define and track North Star metrics?",
+        "answer": "Defining and tracking North Star metrics requires a balance between understanding customer needs and aligning with business goals. According to Ami Vora [Ami Vora \u2014 \"Making an impact through authenticity and curiosity | Ami Vora (CPO at Faire, ex-WhatsApp, FB, IG)\" (2024-06-23)], the key is to identify metrics that mirror both customer outcomes and company performance.\n\nAishwarya Naresh Reganti and Kiriti Badam [Aishwarya Naresh Reganti + Kiriti Badam \u2014 \"Why most AI products fail: Lessons from 50+ AI deployments at OpenAI, Google & Amazon\" (2026-01-11)] suggest that PMs can help determine evaluation metrics by:\n\n1. Scoping capability and curating data to understand expected inputs and outputs.\n2. Designing the right kind of evaluation metrics to focus on during the development process.\n\nHowever, it's essential to ensure that these metrics are connected to the output metric and solve the customer problem.\n\nAdriel Frederick [Adriel Frederick \u2014 \"Humanizing product development | Adriel Frederick (Reddit, Lyft, Facebook)\" (2022-10-20)] highlights the importance of designing metrics that are easy to understand and communicate. Memorable and actionable goals can motivate teams to take action.\n\nTo track North Star metrics, Lenny Rachitsky [Ami Vora \u2014 \"Making an impact through authenticity and curiosity | Ami Vora (CPO at Faire, ex-WhatsApp, FB, IG)\" (2024-06-23)] suggests:\n\n1. Having different goals for each team that ladder up to revenue or GMV.\n2. Assigning smaller pieces of the goal to teams and tracking progress.\n\nBy breaking down larger goals into smaller, manageable parts and assigning them to specific teams, PMs can help track North Star metrics effectively.",
+        "input_tokens": 1038,
+        "output_tokens": 421,
+        "response_time": 12.552810907363892,
+        "quality_score": 10.0
+      },
+      {
+        "question": "What's the difference between outcome vs output roadmaps?",
+        "answer": "Unfortunately, the provided transcript excerpts do not contain explicit information about the difference between outcome vs output roadmaps. \n\nHowever, a few key points can be inferred:\n\n1. The importance of adaptability and agility in planning [Amjad Masad \u2014 \"Behind the product: Replit | Amjad Masad (co-founder and CEO)\" (2024-11-21)].\n2. The value of having clear goals and vision for success, which is tied to understanding what winning or success looks like [Alisa Cohn \u2014 \"Scripts for navigating difficult conversations | Alisa Cohn (executive coach)\" (2025-01-05)].\n\nTo provide a more detailed answer, the concept of outcome vs output roadmaps might be related to the idea that outcomes are long-term goals and objectives, while outputs are specific actions or deliverables. However, without more explicit information, it's challenging to determine the exact difference between these two concepts based on the provided excerpts.",
+        "input_tokens": 1092,
+        "output_tokens": 233,
+        "response_time": 7.4277520179748535,
+        "quality_score": 8.0
+      },
+      {
+        "question": "How do experienced PMs think about product-market fit?",
+        "answer": "Based on the provided transcript excerpts:\n\n[Adam Grenier \u2014 \"When to invest in new acquisition channels | Adam Grenier (Uber, MasterClass)\" (2022-09-15)]\nAdam Grenier mentions that a key challenge for PMs is not always considering that their product market fit may not align with their TAM (total addressable market). [1]\n\nAdriel Frederick suggests that product managers should consider questions like \"How long does it take for somebody to get picked up?\" and \"What are my goals in this market and how am I performing today with that?\" to ensure they have a broad understanding of the market. [2]\n\nAdam Fishman emphasizes the importance of generating hypotheses, learning from them, and translating those learnings into product changes. This requires critical skills like evaluating competencies for growth teams. [3]\n\nLenny's follow-up question highlights the need for PMs to recognize when they may not have product market fit, even if their company claims to do so. He suggests that this is a red flag for companies and that it's essential to test more broadly early on. [1]\n\nOverall, experienced PMs should consider multiple factors, including:\n\n* The potential misalignment between their TAM and product market fit\n* The need to regularly assess and adjust their approach based on changing market conditions\n* The importance of generating hypotheses, learning from them, and translating those learnings into product changes\n\nReferences:\n[1] Adam Grenier \u2014 \"When to invest in new acquisition channels | Adam Grenier (Uber, MasterClass)\" (2022-09-15)\n[2] Adriel Frederick \u2014 \"Humanizing product development | Adriel Frederick (Reddit, Lyft, Facebook)\" (2022-10-20)\n[3] Adam Fishman \u2014 \"How to build a high-performing growth team | Adam Fishman (Patreon, Lyft, Imperfect Foods)\" (2022-10-13)",
+        "input_tokens": 1248,
+        "output_tokens": 448,
+        "response_time": 13.003584861755371,
+        "quality_score": 9.0
+      }
+    ]
+  }
+]

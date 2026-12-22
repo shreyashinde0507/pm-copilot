@@ -1,0 +1,111 @@
+{
+  "summary": {
+    "avg_response_time": 11.652859711647034,
+    "avg_answer_length": 1318.6,
+    "total_queries": 10,
+    "total_citations": 19,
+    "citation_accuracy": 94.73684210526315
+  },
+  "detailed_results": [
+    {
+      "question": "How should I prioritize features using the RICE framework?",
+      "answer": "Based on the transcript excerpts provided, it appears that there is no direct mention of the RICE framework in relation to prioritizing features.\n\nHowever, some points can be inferred about how product teams prioritize features:\n\n* Annie Pearl emphasizes the importance of creating clarity around where to focus and not trying to build something for everyone [Annie Pearl \u2014 \"Behind the scenes of Calendly\u2019s rapid growth | Annie Pearl (CPO)\" (2023-02-26)].\n* Anton Osika mentions that figuring out who your target audience is and understanding their needs is crucial in deciding what to prioritize [Anton Osika \u2014 \"Building Lovable: $10M ARR in 60 days with 15 people | Anton Osika (CEO and co-founder)\" (2025-03-09)].\n* Adam Grenier discusses the importance of aligning customer needs, company goals, and channel capabilities when exploring new acquisition channels [Adam Grenier \u2014 \"When to invest in new acquisition channels | Adam Grenier (Uber, MasterClass)\" (2022-09-15)].\n\nIt's not clear how these points directly relate to the RICE framework. To answer your question, I would recommend searching for resources that explain how to apply the RICE framework in prioritizing features and understanding its core principles [e.g., \"How to use the RICE framework\" or \"RICE framework product prioritization\"].",
+      "response_time": 28.40767002105713,
+      "answer_length": 1306,
+      "num_sources": 5,
+      "num_citations": 4,
+      "citation_matches": 3,
+      "citation_total": 4
+    },
+    {
+      "question": "What are the best practices for running user interviews?",
+      "answer": "Based on the provided transcript excerpts, I can identify some best practices for running user interviews:\n\n1. **Seeking understanding rather than solutions**: Adam Fishman emphasizes that the goal of a customer interview is to understand the customer's needs and pain points, rather than seeking a solution. [Adam Fishman \u2014 \"How to build a high-performing growth team | Adam Fishman (Patreon, Lyft, Imperfect Foods)\" (2022-10-13)]\n2. **Collaboration with stakeholders**: Andy Raskin suggests working closely with the CEO and other stakeholders to align their expectations and gather feedback on early prototypes. [Andy Raskin \u2014 \"The power of strategic narrative | Andy Raskin\" (2023-05-28)]\n3. **Using AI to facilitate interviews**: Strella's AI moderator can ask follow-up questions, probe deeper when answers are vague, and analyze patterns across hundreds of conversations in a short amount of time. [Aishwarya Naresh Reganti + Kiriti Badam \u2014 \"Why most AI products fail: Lessons from 50+ AI deployments at OpenAI, Google & Amazon\" (2026-01-11)]\n\nUnfortunately, the provided transcripts do not offer detailed guidance on specific techniques or tips for running user interviews. However, they suggest that best practices may include:\n\n* Focusing on understanding and seeking feedback rather than solving problems\n* Collaborating with stakeholders to align expectations\n* Using AI tools to facilitate interviews and analyze results\n\nTo find more information on these topics, you may want to search for other podcast episodes or resources that discuss user research and interview techniques.",
+      "response_time": 11.998607158660889,
+      "answer_length": 1591,
+      "num_sources": 5,
+      "num_citations": 3,
+      "citation_matches": 3,
+      "citation_total": 3
+    },
+    {
+      "question": "How do I define and track North Star metrics?",
+      "answer": "Defining and tracking North Star metrics involves identifying a key objective that aligns with the overall customer outcome and mirrors the company outcome.\n\nTo start, PMs should work with subject matter experts to gather data on expected inputs and outputs for an AI product or any project. This is often referred to as scoping capability and curating data (Aishwarya Naresh Reganti + Kiriti Badam).\n\nHowever, tracking North Star metrics does not necessarily mean using a single metric. Instead, it's about designing evaluation metrics that focus on specific dimensions (Aishwarya Naresh Reganti + Kiriti Badam). These metrics should be clear, measurable, and connected to the overall customer outcome.\n\nThe idea is to balance finding an important metric with something that can be moved and understood by the team. The key is faith in connecting the chosen metric to the output (Ami Vora).\n\nOne approach is to break down a larger goal into smaller pieces and assign those out to teams, helping PMs track progress towards the overall objective.\n\nIn essence, North Star metrics should:\n\n* Align with the customer outcome\n* Mirror the company's performance\n* Be clear, measurable, and connected to the output\n\nUnfortunately, without more information on specific examples or definitions of North Star metrics in these podcasts, it's challenging to provide a precise answer. You may want to search for additional resources that discuss North Star metrics in more detail.\n\nFor further guidance, you can also explore:\n\n* \"How to Measure and Track Product Metrics\" by Ami Vora\n* \"Defining Your North Star Metric\"",
+      "response_time": 10.803641080856323,
+      "answer_length": 1606,
+      "num_sources": 5,
+      "num_citations": 0,
+      "citation_matches": 0,
+      "citation_total": 0
+    },
+    {
+      "question": "What's the difference between outcome vs output roadmaps?",
+      "answer": "Unfortunately, the provided transcript excerpts do not explicitly define the difference between outcome vs output roadmaps.\n\nHowever, we can infer some general information from the conversations:\n\n* Lenny Rachitsky mentions that there is no such thing as a long feedback loop and that he uses correlation with the desired outcome to shorten it. [Annie Duke - \"This will make you a better decision maker\"]\n* Ami Vora discusses looking at patterns and coming up with meaningful outcomes, but does not directly address roadmaps. [Ami Vora - \"Making an impact through authenticity and curiosity\"]\n* Alisa Cohn talks about defining success or what winning looks like for a company, which could be related to outcome vs output roadmaps.\n\nTo better understand the difference between outcome vs output roadmaps, you may want to search for more information on this topic.",
+      "response_time": 6.921123743057251,
+      "answer_length": 862,
+      "num_sources": 5,
+      "num_citations": 2,
+      "citation_matches": 2,
+      "citation_total": 2
+    },
+    {
+      "question": "How do experienced PMs think about product-market fit?",
+      "answer": "Based on the provided transcript excerpts, here is an analysis of how experienced PMs think about product-market fit:\n\n[Adam Grenier] emphasizes the importance of stress testing assumptions about product-market fit, highlighting that even seemingly successful products can have a narrow audience or market that's not sustainable in the long run. He also notes that companies often underestimate the challenges of growing from their initial early adopter crowd.\n\n[Adriel Frederick] advises PMs to give users information and tools to execute decisions effectively, rather than relying solely on data-driven insights. He suggests that there are people at other companies thinking about similar problems in product design.\n\n[Adam Fishman] emphasizes the importance of generating hypotheses, learning from experiments, and translating findings into changes for a growth-oriented team. This process requires critical skills like understanding how to turn learnings into actionable product changes.\n\nWhile no single answer can be derived from these excerpts alone, it's clear that experienced PMs view product-market fit as a dynamic concept that requires ongoing evaluation and refinement. They emphasize the importance of:\n\n* Stress testing assumptions about product-market fit\n* Focusing on executing decisions effectively with user data and tools\n* Developing critical skills for generating hypotheses and translating learnings into actionable changes\n\nTo gain more insight, search for terms like \"product-market fit\" in combination with concepts like stress testing, execution, hypothesis generation, or user-centered design.",
+      "response_time": 10.305789947509766,
+      "answer_length": 1623,
+      "num_sources": 5,
+      "num_citations": 3,
+      "citation_matches": 3,
+      "citation_total": 3
+    },
+    {
+      "question": "What growth loops work best for B2B SaaS products?",
+      "answer": "Unfortunately, I couldn't find any specific information on growth loops that work best for B2B SaaS products in the provided transcript excerpts.\n\nHowever, based on the conversation between Lenny Rachitsky and Adam Grenier, it seems that finding fundamental value to users is crucial for long-term growth. [Adam Grenier \u2014 \"When to invest in new acquisition channels | Adam Grenier (Uber, MasterClass)\" (2022-09-15)]\n\nIf you're looking for insights on B2B SaaS products, I would suggest searching for Albert Cheng's conversation on finding hidden growth opportunities in your product, as he shares his explore and exploit framework. [Albert Cheng \u2014 \"Finding hidden growth opportunities in your product | Albert Cheng (Duolingo, Grammarly, Chess.com)\" (2025-10-05)]\n\nAdditionally, you could also search for Adriel Frederick's discussion on humanizing product development, as he emphasizes the importance of providing real fundamental value to users. [Adriel Frederick \u2014 \"Humanizing product development | Adriel Frederick (Reddit, Lyft, Facebook)\" (2022-10-20)]",
+      "response_time": 8.779918193817139,
+      "answer_length": 1058,
+      "num_sources": 5,
+      "num_citations": 3,
+      "citation_matches": 3,
+      "citation_total": 3
+    },
+    {
+      "question": "How should I structure customer discovery interviews?",
+      "answer": "Based on the provided transcript excerpts, it appears that structuring customer discovery interviews is not explicitly discussed in detail. However, here are some key points that can be inferred:\n\n1. **Conducting multiple types of customer interviews**: Andy Raskin [Andy Raskin \u2014 \"The power of strategic narrative | Andy Raskin\" (2023-05-28)] suggests conducting multiple types of interviews, including one-on-one sessions with the CEO and group interviews to gather a large amount of ideas from customers.\n2. **Prioritizing and refining ideas**: The team's initial ideas may need to be refined and prioritized to create a clean and powerful product. Andy Raskin mentions that they had to \"throw out all of them, save one or two\" in order to make something work.\n3. **Seeking understanding over seeking solutions**: Adam Fishman [Adam Fishman \u2014 \"How to build a high-performing growth team | Adam Fishman (Patreon, Lyft, Imperfect Foods)\" (2022-10-13)] emphasizes the importance of seeking to understand customers and their needs, rather than just trying to solve specific problems.\n4. **Iterating on customer models**: The more user research is done, the model of the customer evolves, and this evolution informs what is built.\n\nUnfortunately, there is no clear guidance on how many interviews to conduct or what specific structure to follow. However, based on the conversation around prioritizing and refining ideas, it may be helpful to focus on conducting a small number of in-depth interviews with customers to gather valuable insights, rather than trying to interview everyone.\n\nTo learn more about structuring customer discovery interviews, you may want to search for other podcasts or resources that discuss this topic in more detail.",
+      "response_time": 12.607672214508057,
+      "answer_length": 1742,
+      "num_sources": 5,
+      "num_citations": 2,
+      "citation_matches": 2,
+      "citation_total": 2
+    },
+    {
+      "question": "What are key onboarding metrics for SaaS?",
+      "answer": "Unfortunately, there are no specific onboarding metrics mentioned in the provided transcript excerpts. However, we can infer some potential key points based on Adam Fishman's discussions about onboarding.\n\nAdam Fishman emphasizes the importance of onboarding as a lever for growth and notes that it provides an opportunity to deliver on the promise made by the company. He also mentions that onboarding drives habit formation with the product, leading to retention. However, specific metrics are not mentioned.\n\nTo find more information on key onboarding metrics for SaaS, you could search for articles or podcasts that discuss onboarding strategies and their impact on growth. Some possible search terms might include:\n\n* \"onboarding metrics for SaaS\"\n* \"growth hacking onboarding\"\n* \"customer activation metrics\"\n* \"retention metrics for SaaS\"\n\nYou may also want to look into Eppo, a tool mentioned in the transcript that helps with onboarding and experiment velocity.",
+      "response_time": 8.616956949234009,
+      "answer_length": 970,
+      "num_sources": 5,
+      "num_citations": 0,
+      "citation_matches": 0,
+      "citation_total": 0
+    },
+    {
+      "question": "How do I build a product roadmap?",
+      "answer": "Based on the provided transcript excerpts, here are some key points about building a product roadmap:\n\n1. **Agility is crucial**: Being able to quickly adapt to changes and pivot priorities is essential, especially when dealing with rapidly evolving technologies like AI.\n2. **No fixed roadmaps**: Amjad Masad emphasizes that having rigid roadmaps can be limiting and may require drastic changes. Instead, companies should focus on being agile and adaptable.\n3. **Visual planning tools**: Annie Pearl from Calendly suggests using Miro to plan out product strategy, including brainstorming, wire framing, and mockups.\n4. **Collaboration is key**: The use of multiple tools like Aha, Airtable, Slack, Loom, Jira, Confluence, Pando, Google Docs, and Google Slides (as mentioned by Annie Pearl) indicates the importance of collaboration and coordination in product planning.\n\nUnfortunately, there is no clear guidance on how to build a traditional product roadmap, as Amjad Masad advises against rigid roadmaps. However, it's recommended to focus on being agile, adaptable, and collaborative.\n\nTo gain more insights on building a product roadmap, you may want to search for \"product roadmap\" or \"agile product planning\" in the context of AI and technology, exploring resources like Miro, Aha, and other collaboration tools.",
+      "response_time": 10.510288953781128,
+      "answer_length": 1319,
+      "num_sources": 5,
+      "num_citations": 0,
+      "citation_matches": 0,
+      "citation_total": 0
+    },
+    {
+      "question": "What frameworks help with feature prioritization?",
+      "answer": "Based on the provided transcript excerpts, here are some frameworks that help with feature prioritization:\n\n* The \"Exploring Emerging Channels\" framework by Adam Grenier (Uber, MasterClass) [Adam Grenier - \"When to invest in new acquisition channels\"]\nThis framework has three core ingredients: understanding if there is an overlap between customer needs, company goals, and the channel's capabilities. It also involves evaluating what each channel does well and whether it aligns with the company's objectives.\n\n* The concept of creating clarity around where to play and not play, which seems to be related to prioritization [Annie Pearl - \"Behind the scenes of Calendly\u2019s rapid growth\"]\nHowever, this excerpt does not provide more specific details about a particular framework or methodology.\n\nIt appears that there might not be a single widely discussed framework specifically mentioned in these excerpts for feature prioritization. \n\nTo further explore this topic, you may want to search for other resources, such as articles or talks, that discuss frameworks and methodologies for feature prioritization.",
+      "response_time": 7.5769288539886475,
+      "answer_length": 1109,
+      "num_sources": 5,
+      "num_citations": 2,
+      "citation_matches": 2,
+      "citation_total": 2
+    }
+  ]
+}

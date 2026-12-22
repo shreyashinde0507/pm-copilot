@@ -1,0 +1,11 @@
+langchain-core
+langchain-community
+langchain-text-splitters
+chromadb
+ollama
+gradio
+pyyaml
+
+# Evaluation scripts only
+anthropic
+inspect-ai

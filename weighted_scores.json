@@ -1,0 +1,78 @@
+{
+  "scenarios": {
+    "Balanced": {
+      "quality": 0.4,
+      "speed": 0.3,
+      "cost": 0.3,
+      "description": "Equal importance to all factors"
+    },
+    "Quality-Focused": {
+      "quality": 0.6,
+      "speed": 0.2,
+      "cost": 0.2,
+      "description": "Prioritize answer quality over speed/cost"
+    },
+    "Student/Hobbyist": {
+      "quality": 0.35,
+      "speed": 0.15,
+      "cost": 0.5,
+      "description": "Budget-conscious, cost matters most"
+    },
+    "Production": {
+      "quality": 0.3,
+      "speed": 0.5,
+      "cost": 0.2,
+      "description": "Speed-critical applications"
+    }
+  },
+  "models": [
+    {
+      "name": "Claude Opus 4.6",
+      "quality": 9.8,
+      "speed": 15.29,
+      "cost": 0.3256,
+      "speed_score": 0.0,
+      "cost_score": 0.0,
+      "Balanced_score": 3.9200000000000004,
+      "Quality-Focused_score": 5.88,
+      "Student/Hobbyist_score": 3.43,
+      "Production_score": 2.94
+    },
+    {
+      "name": "Claude Sonnet 4.5",
+      "quality": 8.5,
+      "speed": 6.67,
+      "cost": 0.0403,
+      "speed_score": 7.298899237933954,
+      "cost_score": 8.76228501228501,
+      "Balanced_score": 8.21835527506569,
+      "Quality-Focused_score": 8.312236850043792,
+      "Student/Hobbyist_score": 8.450977391832598,
+      "Production_score": 7.951906621423979
+    },
+    {
+      "name": "Claude Haiku 4.5",
+      "quality": 8.3,
+      "speed": 3.48,
+      "cost": 0.0104,
+      "speed_score": 10.0,
+      "cost_score": 9.68058968058968,
+      "Balanced_score": 9.224176904176904,
+      "Quality-Focused_score": 8.916117936117937,
+      "Student/Hobbyist_score": 9.24529484029484,
+      "Production_score": 9.426117936117937
+    },
+    {
+      "name": "Local Llama 3.2",
+      "quality": 8.8,
+      "speed": 11.45,
+      "cost": 0.0,
+      "speed_score": 3.251481795088908,
+      "cost_score": 10.0,
+      "Balanced_score": 7.495444538526673,
+      "Quality-Focused_score": 7.930296359017782,
+      "Student/Hobbyist_score": 8.567722269263337,
+      "Production_score": 6.265740897544454
+    }
+  ]
+}
